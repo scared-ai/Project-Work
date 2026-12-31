@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0c">
+<title>MOTRIX — международный рынок автомобилей</title>
+<style>
+:root{--bg:#090a0c;--panel:#111316;--panel2:#171a1e;--line:#292d33;--muted:#9299a3;--white:#f4f5f6;--silver:#c4cbd2;--accent:#e7ebef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:#0b0c0e;position:sticky;top:0;z-index:5}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-size:25px;font-weight:900;letter-spacing:3px}.logo span{color:#8e969f}.navright{display:flex;gap:10px;align-items:center}.ghost,.primary,.chip{border:1px solid var(--line);background:var(--panel2);color:var(--white);padding:10px 14px;border-radius:8px}.primary{background:#e8ebee;color:#111316;border-color:#e8ebee;font-weight:800}.hero{padding:52px 0 30px;background:radial-gradient(ellipse at 70% 0%,#252a30 0%,transparent 55%)}.eyebrow{color:#aab1b9;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.04;letter-spacing:-2px;margin:12px 0}.hero p{color:var(--muted);max-width:650px;margin:0 0 26px}.searchbox{background:#121519;border:1px solid #343a42;border-radius:14px;padding:14px;display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:10px;box-shadow:0 18px 50px #0008}.field label{display:block;color:#9da5ae;font-size:11px;margin:0 0 5px 2px}.field input,.field select{width:100%;background:#090b0e;border:1px solid #30363d;color:white;border-radius:8px;padding:12px;min-width:0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 15px}.sectionhead h2{margin:0;font-size:23px}.muted{color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.chip{padding:8px 12px;color:#c5cbd1}.chip.active{background:#e6e9ec;color:#111;border-color:#e6e9ec}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.car{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}.carvisual{height:175px;background:linear-gradient(135deg,#242a30,#101215);display:flex;align-items:center;justify-content:center;position:relative;font-size:66px;filter:grayscale(1)}.tag{position:absolute;top:12px;left:12px;background:#090a0cdd;border:1px solid #444b53;border-radius:5px;padding:4px 8px;font-size:11px}.carbody{padding:15px}.car h3{margin:0 0 5px;font-size:18px}.specs{font-size:12px;color:#9da5ae;display:flex;gap:9px;flex-wrap:wrap}.price{font-size:21px;font-weight:800;margin:12px 0}.actions{display:flex;gap:8px}.actions button{flex:1;padding:9px 10px;border-radius:7px;border:1px solid #3a4048;background:#1a1e23;color:#f5f6f7}.actions .compare{background:#e6e9ec;color:#111;border-color:#e6e9ec}.empty{padding:35px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted);grid-column:1/-1}.comparebar{position:sticky;bottom:0;background:#171a1e;border-top:1px solid #3b4149;padding:12px 0;display:none;z-index:4}.comparebar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px}.comparelist{color:#c1c8cf;font-size:13px}.tablewrap{overflow:auto;margin:20px 0}.comparetable{width:100%;border-collapse:collapse;min-width:500px}.comparetable td,.comparetable th{padding:12px;border-bottom:1px solid var(--line);text-align:left}.comparetable th{color:#cbd1d7}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modalbox{background:#121519;border:1px solid #414850;border-radius:14px;padding:20px;max-width:760px;width:100%;max-height:85vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.close{background:none;border:0;color:white;font-size:25px}.notice{border:1px solid #514b3c;background:#211e18;color:#d4c7a8;padding:12px;border-radius:8px;font-size:12px;margin:20px 0}footer{border-top:1px solid var(--line);padding:25px 0;color:#7f8790;font-size:12px;margin-top:45px}
+@media(max-width:800px){.searchbox{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:38px}}
+@media(max-width:540px){.wrap{padding:0 14px}.nav{height:62px}.logo{font-size:21px}.navright .ghost{display:none}.searchbox{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.carvisual{height:190px}.sectionhead{align-items:start;flex-direction:column}.hero h1{letter-spacing:-1px}.comparebar .wrap{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo">MO<span>TRIX</span></div><div class="navright"><button class="ghost" onclick="showFavorites()">♡ Избранное <b id="favcount">0</b></button><button class="primary" onclick="window.scrollTo({top:500,behavior:'smooth'})">Найти авто</button></div></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Международный автомобильный рынок</div><h1>Найди свой<br>следующий автомобиль.</h1><p>Сравнивай автомобили и предложения из России и других стран в одном месте.</p>
+<div class="searchbox">
+<div class="field"><label>СТРАНА ПРОДАЖИ</label><select id="country"><option value="Все страны">Все страны</option><option>Россия</option><option>Германия</option><option>США</option><option>Япония</option><option>Китай</option></select></div>
+<div class="field"><label>МАРКА ИЛИ МОДЕЛЬ</label><input id="query" placeholder="Например, BMW X5"></div>
+<div class="field"><label>ТИП АВТОМОБИЛЯ</label><select id="condition"><option value="Все">Новые и с пробегом</option><option>Новый</option><option>С пробегом</option></select></div>
+<button class="primary" onclick="renderCars()">Искать</button>
+</div></section>
+<div class="sectionhead"><div><div class="eyebrow">Каталог</div><h2>Автомобили</h2></div><div class="muted" id="resultcount"></div></div>
+<div class="filters"><button class="chip active" onclick="setSort('default',this)">Рекомендуемые</button><button class="chip" onclick="setSort('price',this)">Сначала дешевле</button><button class="chip" onclick="setSort('year',this)">Сначала новее</button></div>
+<div class="grid" id="cars"></div>
+<div class="notice">Важно: сейчас в каталоге демонстрационные карточки, а не реальные объявления. Цены и характеристики приведены для примера. Подключение настоящих объявлений из России и других стран потребует доступных API или разрешённых источников данных.</div>
+<section id="compareSection" style="display:none"><div class="sectionhead"><h2>Сравнение автомобилей</h2><button class="ghost" onclick="clearCompare()">Очистить</button></div><div class="tablewrap" id="compareTable"></div></section>
+</main>
+<div class="comparebar" id="comparebar"><div class="wrap"><div><b>Сравнение</b><div class="comparelist" id="compareNames"></div></div><button class="primary" onclick="showCompare()">Сравнить выбранные</button></div></div>
+<div class="modal" id="modal" onclick="if(event.target.id==='modal')closeModal()"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Избранное</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalContent"></div></div></div>
+<footer><div class="wrap">MOTRIX © 2026 · Международный каталог автомобилей · Демонстрационная версия</div></footer>
+<script>
+const cars=[
+{id:1,make:'LADA',model:'Vesta',year:2023,country:'Россия',price:1450000,currency:'₽',km:'32 000 км',engine:'1.6 л · бензин',gear:'Механика',condition:'С пробегом',emoji:'🚘'},
+{id:2,make:'BMW',model:'X5',year:2022,country:'Германия',price:48900,currency:'€',km:'41 000 км',engine:'3.0 л · дизель',gear:'Автомат',condition:'С пробегом',emoji:'🚙'},
+{id:3,make:'Toyota',model:'Camry',year:2024,country:'Россия',price:3850000,currency:'₽',km:'Новый',engine:'2.5 л · бензин',gear:'Автомат',condition:'Новый',emoji:'🚗'},
+{id:4,make:'Tesla',model:'Model 3',year:2023,country:'США',price:27900,currency:'$',km:'18 000 км',engine:'Электро',gear:'Автомат',condition:'С пробегом',emoji:'🚘'},
+{id:5,make:'Toyota',model:'Prius',year:2021,country:'Япония',price:1650000,currency:'¥',km:'27 000 км',engine:'1.8 л · гибрид',gear:'Автомат',condition:'С пробегом',emoji:'🚗'},
+{id:6,make:'Geely',model:'Monjaro',year:2025,country:'Китай',price:189000,currency:'¥',km:'Новый',engine:'2.0 л · бензин',gear:'Автомат',condition:'Новый',emoji:'🚙'},
+{id:7,make:'УАЗ',model:'Патриот',year:2022,country:'Россия',price:1350000,currency:'₽',km:'54 000 км',engine:'2.7 л · бензин',gear:'Механика',condition:'С пробегом',emoji:'🚙'},
+{id:8,make:'Mercedes-Benz',model:'E-Class',year:2020,country:'Германия',price:25900,currency:'€',km:'68 000 км',engine:'2.0 л · дизель',gear:'Автомат',condition:'С пробегом',emoji:'🚘'},
+{id:9,make:'Honda',model:'Civic',year:2024,country:'США',price:24500,currency:'$',km:'Новый',engine:'2.0 л · бензин',gear:'Автомат',condition:'Новый',emoji:'🚗'}
+];
+let favorites=JSON.parse(localStorage.getItem('motrix-fav')||'[]'),compare=[],sortMode='default',onlyFavorites=false;
+const fmt=n=>n.toLocaleString('ru-RU');
+function renderCars(){let c=document.getElementById('country').value,q=document.getElementById('query').value.toLowerCase(),cond=document.getElementById('condition').value;
+let list=cars.filter(x=>(c==='Все страны'||x.country===c)&&(`${x.make} ${x.model}`.toLowerCase().includes(q))&&(cond==='Все'||x.condition===cond)&&(!onlyFavorites||favorites.includes(x.id)));
+if(sortMode==='price')list.sort((a,b)=>a.price-b.price);if(sortMode==='year')list.sort((a,b)=>b.year-a.year);
+document.getElementById('resultcount').textContent=list.length+' автомобилей · демонстрационные данные';
+document.getElementById('cars').innerHTML=list.length?list.map(x=>`<article class="car"><div class="carvisual"><span>${x.emoji}</span><span class="tag">${x.country}</span></div><div class="carbody"><h3>${x.make} ${x.model}</h3><div class="specs"><span>${x.year} г.</span><span>${x.km}</span><span>${x.condition}</span></div><div class="price">${fmt(x.price)} ${x.currency}</div><div class="specs">${x.engine} · ${x.gear}</div><div class="actions" style="margin-top:14px"><button onclick="toggleFav(${x.id})">${favorites.includes(x.id)?'♥ В избранном':'♡ В избранное'}</button><button class="compare" onclick="toggleCompare(${x.id})">${compare.includes(x.id)?'✓ Добавлено':'⇄ Сравнить'}</button></div></div></article>`).join(''):'<div class="empty">Ничего не найдено. Измени страну или поисковый запрос.</div>';
+document.getElementById('favcount').textContent=favorites.length;updateCompare();}
+function setSort(s,b){sortMode=s;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderCars()}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('motrix-fav',JSON.stringify(favorites));renderCars()}
+function showFavorites(){onlyFavorites=true;document.getElementById('country').value='Все страны';document.getElementById('query').value='';document.getElementById('condition').value='Все';renderCars();document.querySelector('.sectionhead').scrollIntoView({behavior:'smooth'});document.getElementById('modalTitle').textContent='Избранное';document.getElementById('modalContent').textContent='В каталоге включён фильтр избранного. Нажми «Искать», чтобы вернуться ко всем автомобилям.';openModal()}
+function toggleCompare(id){if(compare.includes(id))compare=compare.filter(x=>x!==id);else if(compare.length<3)compare.push(id);else alert('Можно сравнить не более трёх автомобилей.');updateCompare();renderCars()}
+function updateCompare(){document.getElementById('comparebar').style.display=compare.length?'block':'none';document.getElementById('compareNames').textContent=compare.map(id=>{let x=cars.find(c=>c.id===id);return x.make+' '+x.model}).join(' · ')}
+function showCompare(){let chosen=compare.map(id=>cars.find(x=>x.id===id));if(!chosen.length)return;document.getElementById('compareSection').style.display='block';let rows=[['Модель',x=>x.make+' '+x.model],['Год',x=>x.year],['Страна',x=>x.country],['Цена',x=>fmt(x.price)+' '+x.currency],['Пробег',x=>x.km],['Двигатель',x=>x.engine],['Коробка',x=>x.gear],['Состояние',x=>x.condition]];
+document.getElementById('compareTable').innerHTML='<table class="comparetable"><tr><th>Характеристика</th>'+chosen.map(x=>'<th>'+x.make+' '+x.model+'</th>').join('')+'</tr>'+rows.map(r=>'<tr><td>'+r[0]+'</td>'+chosen.map(x=>'<td>'+r[1](x)+'</td>').join('')+'</tr>').join('')+'</table>';document.getElementById('compareSection').scrollIntoView({behavior:'smooth'})}
+function clearCompare(){compare=[];document.getElementById('compareSection').style.display='none';updateCompare();renderCars()}
+function openModal(){document.getElementById('modal').style.display='flex'}function closeModal(){document.getElementById('modal').style.display='none'}
+renderCars();
+</script>
+</body></html>
